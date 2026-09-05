@@ -1,0 +1,376 @@
+.membership-section {
+  padding: 6rem 0 8rem;
+
+  background: #050505;
+}
+
+.membership-container {
+  width: min(1200px, 90%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   PLANS GRID
+========================================= */
+
+.plans-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 1.25rem;
+}
+
+
+/* =========================================
+   PLAN CARD
+========================================= */
+
+.plan-card {
+  position: relative;
+
+  display: flex;
+
+  min-height: 600px;
+
+  border: 1px solid #292929;
+
+  background: #111111;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #555555;
+}
+
+.plan-card.popular {
+  border-color: #DF1A22;
+}
+
+.plan-card.selected {
+  border-color: #DF1A22;
+
+  box-shadow:
+    0 0 0 1px #DF1A22;
+}
+
+
+/* =========================================
+   POPULAR BADGE
+========================================= */
+
+.popular-badge {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  padding: 0.65rem;
+
+  background: #DF1A22;
+
+  color: #ffffff;
+
+  font-size: 0.65rem;
+  font-weight: 900;
+
+  letter-spacing: 0.14em;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.plan-content {
+  display: flex;
+
+  width: 100%;
+
+  flex-direction: column;
+
+  padding: 2.5rem 2rem;
+}
+
+.plan-card.popular .plan-content {
+  padding-top: 4.25rem;
+}
+
+.plan-number {
+  margin: 0 0 1.5rem;
+
+  color: #DF1A22;
+
+  font-size: 0.7rem;
+  font-weight: 900;
+
+  letter-spacing: 0.15em;
+}
+
+.plan-content h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 2rem;
+  font-weight: 900;
+
+  line-height: 1;
+}
+
+.duration {
+  margin: 0.6rem 0 1.5rem;
+
+  color: #777777;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+.description {
+  min-height: 75px;
+
+  margin: 0;
+
+  color: #888888;
+
+  font-size: 0.85rem;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   PRICE
+========================================= */
+
+.price {
+  display: flex;
+
+  align-items: baseline;
+
+  margin-top: 1.5rem;
+}
+
+.currency {
+  margin-right: 0.2rem;
+
+  color: #DF1A22;
+
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.amount {
+  color: #ffffff;
+
+  font-size: 2.8rem;
+  font-weight: 900;
+
+  letter-spacing: -0.04em;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider {
+  height: 1px;
+
+  margin: 2rem 0;
+
+  background: #292929;
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.features {
+  display: flex;
+
+  flex: 1;
+
+  flex-direction: column;
+
+  gap: 0.9rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.65rem;
+
+  color: #a0a0a0;
+
+  font-size: 0.8rem;
+}
+
+.check {
+  display: inline-flex;
+
+  width: 20px;
+  height: 20px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #242424;
+
+  color: #DF1A22;
+
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.choose-button {
+  width: 100%;
+
+  margin-top: 2rem;
+
+  padding: 1rem;
+
+  border: 1px solid #3a3a3a;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 0.75rem;
+  font-weight: 900;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.choose-button:hover {
+  border-color: #DF1A22;
+
+  background: #DF1A22;
+
+  color: #ffffff;
+}
+
+.choose-button.selected-button {
+  border-color: #DF1A22;
+
+  background: #DF1A22;
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   SELECTION MESSAGE
+========================================= */
+
+.selection-message {
+  margin-top: 2rem;
+
+  padding: 1.25rem 1.5rem;
+
+  border-left: 3px solid #DF1A22;
+
+  background: #111111;
+}
+
+.selection-message p {
+  margin: 0;
+
+  color: #777777;
+
+  font-size: 0.85rem;
+
+  line-height: 1.6;
+}
+
+.selection-message strong {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .membership-section {
+    padding: 4rem 0 5rem;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+
+    gap: 1rem;
+  }
+
+  .plan-card {
+    min-height: auto;
+  }
+
+  .plan-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .plan-card.popular .plan-content {
+    padding-top: 4rem;
+  }
+
+  .description {
+    min-height: auto;
+  }
+
+}

@@ -1,0 +1,123 @@
+<app-page-header
+  eyebrow="Membership"
+  title="Choose Your"
+  highlight="Plan."
+  description="Flexible membership options designed to help you stay consistent, train harder and reach your fitness goals."
+/>
+
+
+<section class="membership-section">
+
+  <div class="membership-container">
+
+    <div class="plans-grid">
+
+      @for (plan of plans(); track plan.id) {
+
+        <article
+          class="plan-card"
+          [class.popular]="plan.popular"
+          [class.selected]="selectedPlan() === plan.id"
+        >
+
+          @if (plan.popular) {
+            <div class="popular-badge">
+              MOST POPULAR
+            </div>
+          }
+
+
+          <div class="plan-content">
+
+            <p class="plan-number">
+              0{{ plan.id }}
+            </p>
+
+            <h2>
+              {{ plan.name }}
+            </h2>
+
+            <p class="duration">
+              {{ plan.duration }}
+            </p>
+
+            <p class="description">
+              {{ plan.description }}
+            </p>
+
+
+            <div class="price">
+
+              <span class="currency">
+                ₹
+              </span>
+
+              <span class="amount">
+                {{ plan.price | number }}
+              </span>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <ul class="features">
+
+              @for (feature of plan.features; track feature) {
+
+                <li>
+                  <span class="check">
+                    ✓
+                  </span>
+
+                  {{ feature }}
+                </li>
+
+              }
+
+            </ul>
+
+
+            <button
+              type="button"
+              class="choose-button"
+              [class.selected-button]="selectedPlan() === plan.id"
+              (click)="selectPlan(plan.id)"
+            >
+
+              @if (selectedPlan() === plan.id) {
+                Selected
+              } @else {
+                Choose Plan
+              }
+
+            </button>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+
+    @if (selectedPlan() !== null) {
+
+      <div class="selection-message">
+
+        <p>
+          <strong>Plan selected.</strong>
+          Online membership activation and payment will be available
+          when we connect the membership system to the backend.
+        </p>
+
+      </div>
+
+    }
+
+
+  </div>
+
+</section>
