@@ -1,123 +1,106 @@
 <app-page-header
-  eyebrow="Membership"
+  eyebrow="MEMBERSHIP PLANS"
   title="Choose Your"
-  highlight="Plan."
-  description="Flexible membership options designed to help you stay consistent, train harder and reach your fitness goals."
+  highlight="Commitment"
+  description="Simple, transparent membership plans to help you stay consistent and reach your fitness goals."
 />
 
+<section class="plans-section">
+  <div class="plans-container">
 
-<section class="membership-section">
-
-  <div class="membership-container">
-
-    <div class="plans-grid">
-
-      @for (plan of plans(); track plan.id) {
-
-        <article
-          class="plan-card"
-          [class.popular]="plan.popular"
-          [class.selected]="selectedPlan() === plan.id"
-        >
-
-          @if (plan.popular) {
-            <div class="popular-badge">
-              MOST POPULAR
+    @if (plans().length > 0) {
+      <div class="plans-grid">
+        @for (plan of plans(); track plan.id) {
+          <article class="plan-card">
+            <div class="plan-card-header">
+              <p class="plan-eyebrow">FITNESS FANATICS</p>
+              <h2>{{ plan.name }}</h2>
+              <p class="plan-duration">
+                {{ getDurationLabel(plan.durationInDays) }}
+              </p>
             </div>
-          }
 
+            <div class="plan-price">
+              <span class="currency">₹</span>
+              <span class="amount">{{ plan.price | number:'1.0-2' }}</span>
+            </div>
 
-          <div class="plan-content">
-
-            <p class="plan-number">
-              0{{ plan.id }}
-            </p>
-
-            <h2>
-              {{ plan.name }}
-            </h2>
-
-            <p class="duration">
-              {{ plan.duration }}
-            </p>
-
-            <p class="description">
+            <p class="plan-description">
               {{ plan.description }}
             </p>
 
+            <div class="plan-details">
+              <div class="plan-detail">
+                <span>Duration</span>
+                <strong>{{ plan.durationInDays }} days</strong>
+              </div>
 
-            <div class="price">
-
-              <span class="currency">
-                ₹
-              </span>
-
-              <span class="amount">
-                {{ plan.price | number }}
-              </span>
-
+              <div class="plan-detail">
+                <span>Status</span>
+                <strong>Available</strong>
+              </div>
             </div>
-
-
-            <div class="divider"></div>
-
-
-            <ul class="features">
-
-              @for (feature of plan.features; track feature) {
-
-                <li>
-                  <span class="check">
-                    ✓
-                  </span>
-
-                  {{ feature }}
-                </li>
-
-              }
-
-            </ul>
-
 
             <button
               type="button"
-              class="choose-button"
-              [class.selected-button]="selectedPlan() === plan.id"
+              class="choose-plan-btn"
+              [class.selected]="selectedPlan() === plan.id"
+              [disabled]="purchasing()"
               (click)="selectPlan(plan.id)"
             >
-
-              @if (selectedPlan() === plan.id) {
-                Selected
-              } @else {
-                Choose Plan
-              }
-
+              {{ selectedPlan() === plan.id ? 'Deselect Plan' : 'Choose Plan' }}
             </button>
 
-          </div>
-
-        </article>
-
-      }
-
-    </div>
-
-
-    @if (selectedPlan() !== null) {
-
-      <div class="selection-message">
-
-        <p>
-          <strong>Plan selected.</strong>
-          Online membership activation and payment will be available
-          when we connect the membership system to the backend.
-        </p>
-
+            @if (selectedPlan() === plan.id) {
+              <p class="selected-plan-note">
+                This plan is selected.
+              </p>
+            }
+          </article>
+        }
       </div>
-
+    } @else {
+      <div class="plans-message">
+        <h2>Membership Plans</h2>
+        <p>No membership plans are currently available.</p>
+      </div>
     }
 
+    @if (selectedPlan() !== null) {
+      <div class="selection-message">
+        <h3>Ready to get started?</h3>
+        <p>
+          Confirm your selection to create your membership.
+          If you already have a membership, this one may be scheduled
+          to begin after your existing membership ends.
+        </p>
+
+        <button
+          type="button"
+          class="choose-plan-btn"
+          [disabled]="purchasing()"
+          (click)="startMembership()"
+        >
+          @if (purchasing()) {
+            Starting Membership...
+          } @else {
+            Start Membership
+          }
+        </button>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="plans-message" role="alert">
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="selection-message" role="status">
+        <p>{{ successMessage() }}</p>
+      </div>
+    }
 
   </div>
-
 </section>

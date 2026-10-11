@@ -1,0 +1,212 @@
+<section class="dashboard-page">
+    <div class="dashboard-container">
+
+        <!-- Dashboard Heading -->
+        <div class="dashboard-heading">
+            <div>
+                <p class="eyebrow">FITNESS FANATICS · MEMBER AREA</p>
+                <h1>MY <span>DASHBOARD</span></h1>
+                <p class="subtitle">
+                    Welcome back! Your fitness journey continues here.
+                </p>
+            </div>
+
+            <a routerLink="/membership-plans" class="plans-button">
+                Explore Membership Plans
+            </a>
+        </div>
+
+        <!-- Account Loading State -->
+        @if (loading()) {
+        <div class="status-card">
+            <p>Loading your account...</p>
+        </div>
+        }
+
+        <!-- Account Error State -->
+        @else if (errorMessage()) {
+        <div class="status-card error-card">
+            <h2>Unable to load your dashboard</h2>
+            <p>{{ errorMessage() }}</p>
+
+            <a routerLink="/login" class="plans-button">
+                Go to Login
+            </a>
+        </div>
+        }
+
+        <!-- Dashboard Content -->
+        @else if (member()) {
+
+        <!-- Member Welcome Card -->
+        <div class="welcome-card">
+            <div class="member-avatar">
+                {{ member()!.email.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="member-info">
+                <p class="card-label">SIGNED-IN MEMBER</p>
+                <h2>{{ member()!.email }}</h2>
+
+                <p>
+                    Account role:
+                    <span class="role-badge">
+                        {{ member()!.role }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="account-status">
+                <span class="status-dot"></span>
+                Authenticated
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+
+            <!-- My Profile -->
+            <article class="dashboard-card">
+                <span class="card-number">01</span>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    Your account email and access role.
+                </p>
+
+                <div class="profile-detail">
+                    <span class="profile-label">Email</span>
+                    <strong class="profile-value">{{ member()!.email }}</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span class="profile-label">Role</span>
+                    <strong class="profile-value">{{ member()!.role }}</strong>
+                </div>
+
+                <span class="card-note">
+                    Account information
+                </span>
+            </article>
+
+            <!-- My Membership -->
+            <article class="dashboard-card membership-card">
+                <span class="card-number">02</span>
+
+                <h3>My Membership</h3>
+
+                <!-- Membership Loading -->
+                @if (membershipLoading()) {
+                <p>Loading your memberships...</p>
+                }
+
+                <!-- Membership Error -->
+                @else if (membershipError()) {
+                <p class="membership-error">
+                    {{ membershipError() }}
+                </p>
+                }
+
+                <!-- No Memberships -->
+                @else if (memberships().length === 0) {
+                <div class="empty-membership">
+                    <h4>No membership yet</h4>
+
+                    <p>
+                        You haven't purchased a membership plan yet.
+                        Choose a plan and start your fitness journey.
+                    </p>
+
+                    <a routerLink="/membership-plans" class="card-link">
+                        Explore Plans →
+                    </a>
+                </div>
+                }
+
+                <!-- Membership Records -->
+                @else {
+                <div class="membership-list">
+
+                    @for (
+                    membership of memberships();
+                    track membership.id
+                    ) {
+                    <div class="membership-item">
+
+                        <div class="membership-plan-heading">
+                            <div>
+                                <p class="card-label">YOUR PLAN</p>
+                                <h4>{{ membership.planName }}</h4>
+                            </div>
+
+                            <span class="role-badge">
+                                {{ membership.status }}
+                            </span>
+                        </div>
+
+                        <div class="membership-price">
+                            ₹{{ membership.planPrice | number:'1.0-2' }}
+                        </div>
+
+                        <p class="membership-duration">
+                            {{ membership.durationInDays }} days
+                        </p>
+
+                        <div class="membership-detail">
+                            <span>Membership ID</span>
+                            <strong>{{ membership.id }}</strong>
+                        </div>
+
+                        <div class="membership-detail">
+                            <span>Purchase Date</span>
+                            <strong>
+                                {{ membership.purchaseDate | date:'mediumDate' }}
+                            </strong>
+                        </div>
+
+                        <div class="membership-detail">
+                            <span>Start Date</span>
+                            <strong>
+                                {{ membership.startDate | date:'mediumDate' }}
+                            </strong>
+                        </div>
+
+                        <div class="membership-detail">
+                            <span>Expiry Date</span>
+                            <strong>
+                                {{ membership.endDate | date:'mediumDate' }}
+                            </strong>
+                        </div>
+
+                    </div>
+                    }
+
+                    <a routerLink="/membership-plans" class="card-link">
+                        Explore Other Plans →
+                    </a>
+                </div>
+                }
+            </article>
+
+            <!-- Membership Plans -->
+            <article class="dashboard-card">
+                <span class="card-number">03</span>
+
+                <h3>Membership Plans</h3>
+
+                <p>
+                    Explore available membership options at
+                    Fitness Fanatics.
+                </p>
+
+                <a routerLink="/membership-plans" class="card-link">
+                    View Plans →
+                </a>
+            </article>
+
+        </div>
+        }
+
+    </div>
+</section>

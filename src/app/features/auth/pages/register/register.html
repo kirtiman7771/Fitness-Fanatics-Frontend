@@ -1,0 +1,107 @@
+
+<section class="auth-section">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-brand">FITNESS <span>FANATICS</span></a>
+
+    <p class="auth-eyebrow">BECOME A MEMBER</p>
+    <h1>Create Your <span>Account</span></h1>
+    <p class="auth-description">
+      Join Fitness Fanatics and start your fitness journey.
+    </p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="firstName">First name</label>
+          <input
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="First name"
+            autocomplete="given-name"
+          />
+          @if (registerForm.controls.firstName.touched && registerForm.controls.firstName.invalid) {
+            <small>Enter your first name.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="lastName">Last name</label>
+          <input
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Last name"
+            autocomplete="family-name"
+          />
+          @if (registerForm.controls.lastName.touched && registerForm.controls.lastName.invalid) {
+            <small>Enter your last name.</small>
+          }
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+        @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+          <small>Enter a valid email address.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Phone number</label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+        />
+        @if (registerForm.controls.phone.touched && registerForm.controls.phone.invalid) {
+          <small>Enter a valid phone number (7–20 characters).</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="At least 8 characters"
+          autocomplete="new-password"
+        />
+        @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+          <small>Password must contain at least 8 characters.</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="form-message error-message" role="alert">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      @if (successMessage()) {
+        <p class="form-message success-message" role="status">
+          {{ successMessage() }}
+        </p>
+      }
+
+      <button type="submit" class="auth-submit" [disabled]="loading()">
+        {{ loading() ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already a member?
+      <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</section>

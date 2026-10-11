@@ -1,15 +1,18 @@
-.membership-section {
-  padding: 6rem 0 8rem;
 
+/* =========================================
+   MEMBERSHIP PLANS SECTION
+========================================= */
+
+.plans-section {
+  padding: 5rem 0 7rem;
   background: #050505;
+  color: #ffffff;
 }
 
-.membership-container {
+.plans-container {
   width: min(1200px, 90%);
-
   margin: 0 auto;
 }
-
 
 /* =========================================
    PLANS GRID
@@ -17,12 +20,10 @@
 
 .plans-grid {
   display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
 }
-
 
 /* =========================================
    PLAN CARD
@@ -30,15 +31,13 @@
 
 .plan-card {
   position: relative;
-
   display: flex;
-
-  min-height: 600px;
-
+  flex-direction: column;
+  min-width: 0;
+  min-height: 490px;
+  padding: 2.25rem 1.75rem;
   border: 1px solid #292929;
-
   background: #111111;
-
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -46,258 +45,168 @@
 }
 
 .plan-card:hover {
-  transform: translateY(-8px);
-
-  border-color: #555555;
-}
-
-.plan-card.popular {
+  transform: translateY(-6px);
   border-color: #DF1A22;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 25%);
 }
-
-.plan-card.selected {
-  border-color: #DF1A22;
-
-  box-shadow:
-    0 0 0 1px #DF1A22;
-}
-
 
 /* =========================================
-   POPULAR BADGE
+   PLAN HEADER
 ========================================= */
 
-.popular-badge {
-  position: absolute;
-
-  top: 0;
-  left: 0;
-  right: 0;
-
-  padding: 0.65rem;
-
-  background: #DF1A22;
-
-  color: #ffffff;
-
-  font-size: 0.65rem;
-  font-weight: 900;
-
-  letter-spacing: 0.14em;
-
-  text-align: center;
+.plan-card-header {
+  margin-bottom: 1.5rem;
 }
 
-
-/* =========================================
-   CONTENT
-========================================= */
-
-.plan-content {
-  display: flex;
-
-  width: 100%;
-
-  flex-direction: column;
-
-  padding: 2.5rem 2rem;
-}
-
-.plan-card.popular .plan-content {
-  padding-top: 4.25rem;
-}
-
-.plan-number {
-  margin: 0 0 1.5rem;
-
+.plan-eyebrow {
+  margin: 0 0 1.25rem;
   color: #DF1A22;
-
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 900;
-
   letter-spacing: 0.15em;
 }
 
-.plan-content h2 {
+.plan-card-header h2 {
   margin: 0;
-
   color: #ffffff;
-
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 900;
-
-  line-height: 1;
+  line-height: 1.2;
 }
 
-.duration {
-  margin: 0.6rem 0 1.5rem;
-
-  color: #777777;
-
+.plan-duration {
+  margin: 0.6rem 0 0;
+  color: #888888;
   font-size: 0.8rem;
   font-weight: 700;
-
-  letter-spacing: 0.1em;
-
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-
-.description {
-  min-height: 75px;
-
-  margin: 0;
-
-  color: #888888;
-
-  font-size: 0.85rem;
-
-  line-height: 1.6;
-}
-
 
 /* =========================================
    PRICE
 ========================================= */
 
-.price {
+.plan-price {
   display: flex;
-
   align-items: baseline;
-
-  margin-top: 1.5rem;
+  gap: 0.15rem;
+  margin: 0 0 1.25rem;
 }
 
 .currency {
-  margin-right: 0.2rem;
-
   color: #DF1A22;
-
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
 }
 
 .amount {
   color: #ffffff;
-
-  font-size: 2.8rem;
+  font-size: clamp(2rem, 3vw, 2.7rem);
   font-weight: 900;
-
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
-
 /* =========================================
-   DIVIDER
+   DESCRIPTION
 ========================================= */
 
-.divider {
-  height: 1px;
-
-  margin: 2rem 0;
-
-  background: #292929;
+.plan-description {
+  min-height: 4.5rem;
+  margin: 0 0 1.5rem;
+  color: #999999;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
-
 /* =========================================
-   FEATURES
+   PLAN DETAILS
 ========================================= */
 
-.features {
+.plan-details {
   display: flex;
-
-  flex: 1;
-
   flex-direction: column;
-
-  gap: 0.9rem;
-
-  margin: 0;
-  padding: 0;
-
-  list-style: none;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
 }
 
-.features li {
+.plan-detail {
   display: flex;
-
   align-items: center;
-
-  gap: 0.65rem;
-
-  color: #a0a0a0;
-
-  font-size: 0.8rem;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.check {
-  display: inline-flex;
-
-  width: 20px;
-  height: 20px;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-
-  background: #242424;
-
-  color: #DF1A22;
-
-  font-size: 0.7rem;
-  font-weight: 900;
+.plan-detail span {
+  color: #888888;
+  font-size: 0.82rem;
 }
 
+.plan-detail strong {
+  color: #ffffff;
+  font-size: 0.82rem;
+  text-align: right;
+}
 
 /* =========================================
-   BUTTON
+   CHOOSE PLAN BUTTON
 ========================================= */
 
-.choose-button {
+.choose-plan-btn {
   width: 100%;
-
-  margin-top: 2rem;
-
+  margin-top: auto;
   padding: 1rem;
-
   border: 1px solid #3a3a3a;
-
   background: transparent;
-
   color: #ffffff;
-
   font-size: 0.75rem;
   font-weight: 900;
-
   letter-spacing: 0.1em;
-
   text-transform: uppercase;
-
   cursor: pointer;
-
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
 }
 
-.choose-button:hover {
+.choose-plan-btn:hover,
+.choose-plan-btn.selected {
   border-color: #DF1A22;
-
   background: #DF1A22;
-
   color: #ffffff;
 }
 
-.choose-button.selected-button {
-  border-color: #DF1A22;
+.choose-plan-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
 
-  background: #DF1A22;
+/* =========================================
+   EMPTY STATE
+========================================= */
 
+.plans-message {
+  padding: 3rem 1.5rem;
+  border: 1px solid #292929;
+  background: #111111;
+  text-align: center;
+}
+
+.plans-message h2 {
+  margin: 0 0 0.75rem;
   color: #ffffff;
 }
 
+.plans-message p {
+  margin: 0;
+  color: #999999;
+  line-height: 1.6;
+}
 
 /* =========================================
    SELECTION MESSAGE
@@ -305,72 +214,92 @@
 
 .selection-message {
   margin-top: 2rem;
-
   padding: 1.25rem 1.5rem;
-
   border-left: 3px solid #DF1A22;
-
   background: #111111;
 }
 
 .selection-message p {
   margin: 0;
-
-  color: #777777;
-
-  font-size: 0.85rem;
-
-  line-height: 1.6;
+  color: #aaaaaa;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
-
-.selection-message strong {
-  color: #ffffff;
-}
-
 
 /* =========================================
    TABLET
 ========================================= */
 
-@media (max-width: 1050px) {
-
+@media (max-width: 1000px) {
   .plans-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
-}
+  .plan-card {
+    min-height: 460px;
+  }
 
+  .amount {
+    font-size: 2.5rem;
+  }
+}
 
 /* =========================================
    MOBILE
 ========================================= */
 
 @media (max-width: 650px) {
+  .plans-section {
+    padding: 3rem 0 4rem;
+  }
 
-  .membership-section {
-    padding: 4rem 0 5rem;
+  .plans-container {
+    width: min(100% - 2rem, 480px);
   }
 
   .plans-grid {
     grid-template-columns: 1fr;
-
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   .plan-card {
     min-height: auto;
+    padding: 1.75rem 1.4rem;
   }
 
-  .plan-content {
-    padding: 2rem 1.5rem;
+  .plan-card-header h2 {
+    font-size: 1.65rem;
   }
 
-  .plan-card.popular .plan-content {
-    padding-top: 4rem;
-  }
-
-  .description {
+  .plan-description {
     min-height: auto;
   }
 
+  .amount {
+    font-size: 2.5rem;
+  }
+
+  .choose-plan-btn {
+    margin-top: 0.5rem;
+  }
+
+  .selection-message {
+    padding: 1rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card,
+  .choose-plan-btn {
+    transition: none;
+  }
+
+  .plan-card:hover {
+    transform: none;
+  }
 }

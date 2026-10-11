@@ -1,9 +1,9 @@
+
 export interface MembershipPlan {
   id: number;
   name: string;
-  duration: string;
   price: number;
+  durationInDays: number;
   description: string;
-  features: string[];
-  popular?: boolean;
+  active: boolean;
 }

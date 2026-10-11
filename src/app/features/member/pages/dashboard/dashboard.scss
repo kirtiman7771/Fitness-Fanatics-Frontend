@@ -1,0 +1,436 @@
+
+:host {
+  display: block;
+  background: #050505;
+  color: #fff;
+}
+
+.dashboard-page {
+  min-height: 70vh;
+  padding: 64px 24px 80px;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #DF1A22;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.dashboard-heading h1 span {
+  color: #DF1A22;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.plans-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border: 1px solid #DF1A22;
+  border-radius: 5px;
+  background: #DF1A22;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.plans-button:hover {
+  background: #b9141b;
+  transform: translateY(-2px);
+}
+
+.welcome-card,
+.status-card,
+.dashboard-card {
+  border: 1px solid #292929;
+  border-radius: 10px;
+  background: #111;
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.member-avatar {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #DF1A22;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.member-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-label {
+  margin: 0 0 8px;
+  color: #DF1A22;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.member-info h2 {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+}
+
+.member-info > p:last-child {
+  margin: 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  margin-left: 5px;
+  border: 1px solid #393939;
+  border-radius: 4px;
+  background: #252525;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c7c7c7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #35c875;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 26px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  border-color: #DF1A22;
+}
+
+.card-number {
+  color: #DF1A22;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.dashboard-card h3 {
+  margin: 20px 0 10px;
+  font-size: 20px;
+}
+
+.dashboard-card p {
+  min-height: 48px;
+  margin: 0 0 20px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card-note {
+  display: block;
+  margin-top: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.card-link:hover {
+  color: #DF1A22;
+}
+
+.status-card {
+  padding: 28px;
+  line-height: 1.7;
+}
+
+.error-card {
+  border-color: #742027;
+}
+
+.error-card h2 {
+  margin-top: 0;
+}
+
+.error-card p {
+  color: #bbb;
+}
+
+/* Profile details */
+
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.profile-label {
+  color: #a5a5a5;
+  font-size: 0.8rem;
+}
+
+.profile-value {
+  max-width: 100%;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Membership card */
+
+.membership-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.membership-card > h3 {
+  margin-bottom: 20px;
+}
+
+.membership-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.membership-item {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #0a0a0a;
+}
+
+.membership-plan-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.membership-plan-heading .card-label {
+  margin-bottom: 8px;
+}
+
+.membership-plan-heading h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.membership-plan-heading .role-badge {
+  margin: 0;
+  border-color: #28583c;
+  background: #14291d;
+  color: #75e0a0;
+}
+
+.membership-price {
+  margin-top: 22px;
+  color: #DF1A22;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.membership-duration {
+  min-height: 0 !important;
+  margin: 6px 0 0 !important;
+  color: #aaa;
+  font-size: 13px !important;
+}
+
+.membership-item > .membership-duration + .membership-detail {
+  margin-top: 22px;
+}
+
+.membership-detail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #252525;
+  font-size: 12px;
+}
+
+.membership-detail:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.membership-detail span {
+  flex-shrink: 0;
+  color: #999;
+}
+
+.membership-detail strong {
+  color: #eee;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.empty-membership {
+  padding: 20px;
+  border: 1px dashed #393939;
+  border-radius: 8px;
+  background: #0a0a0a;
+}
+
+.empty-membership h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.empty-membership p {
+  min-height: 0;
+  margin-bottom: 12px;
+}
+
+.membership-error {
+  color: #ff777d !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 44px 18px 60px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 22px;
+  }
+
+  .account-status {
+    width: 100%;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-page {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .membership-item {
+    padding: 16px;
+  }
+
+  .membership-detail {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .member-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 23px;
+  }
+}

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-
+import { authGuard } from './core/guards/auth.guard';
 export const routes: Routes = [
 
   {
@@ -50,7 +50,28 @@ export const routes: Routes = [
       import('./features/contact/pages/contact/contact')
         .then((m) => m.Contact)
   },
+  
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/pages/login/login')
+        .then((m) => m.Login)
+  },
 
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./features/auth/pages/register/register')
+        .then((m) => m.Register)
+  },
+  
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/member/pages/dashboard/dashboard')
+        .then((m) => m.Dashboard)
+  },
   {
     path: '**',
     redirectTo: ''
